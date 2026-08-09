@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--App descrption: This project is a remote-controlled cleaning robot 
+that lets users pick up trash through an app and tracks how much they 
+clean. The robot reports the amount collected to the user’s app, where 
+they can compare progress with friends. The goal is to make cleaning more 
+fun, social, and motivating through gamification and smart feedback.-->
+
+<!--Goal of this program: The robot can hold up to 0.5 lbs of trash, tracked
+ by a load cell sensor connected to the Arduino. As debris is collected, the 
+ Arduino measures the weight and sends it to the app via Bluetooth or Wi-Fi. 
+ When the bin reaches 0.5 lbs, the system alerts the user to empty it. Once 
+ emptied, the Arduino resets the weight counter and adds one to the “loads picked 
+ up” total. The app displays the user’s total weight cleaned and compares it 
+ with their friends on a shared leaderboard.-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="global.css">
+</head>
+<script src="/socket.io/socket.io.js"></script>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+
+  socket.on("connect", () => {
+    console.log("✅ Socket connected! ID:", socket.id);
+  });
+
+  socket.on("loadUpdate", (value) => {
+    console.log("📥 loadUpdate received in browser:", value);
+    const el = document.getElementById("loadCount");
+    if (el) el.innerText = value;
+    else console.warn("⚠️ No #loadCount element on this page");
+  });
+
+  socket.on("trashUpdate", (value) => {
+    console.log("📥 trashUpdate received in browser:", value);
+    const el = document.getElementById("trashCount");
+    if (el) el.innerText = value;
+    else console.warn("⚠️ No #trashCount element on this page");
+  });
+</script>
+
+
+
+<body class="page">
+    <div class="page-container">
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <a href="main.html" class="home-button">Home</a>
+                <a href="friends.html" class="friends-button active">Friends</a>
+
+            </div>
+        </div>
+        <header class="friends-title">
+            <h1>Friends</h1>
+            <a href="leaderboard.html" class="see-leaderboard-button">See Leaderboard</a>
+        </header>
+        <main class="leaderboard-box">
+          <!--user-->
+            <div class="person-box">
+                <div class="stats-box">
+                    <div class="name-plates">Noopy (You)</div>
+                </div>
+                <div class="number-box">
+                    <div class="stat"><span id="trashCount">0</span> pcs of trash</div>
+                    <div class="stat"><span id="loadCount">0</span> loads</div>
+                </div>
+            </div>
+            <!--gabriela-->
+            <div class="person-box">
+                <div class="stats-box">
+                    <div class="name-plates">Gabriela</div>
+                </div>
+                <div class="number-box">
+                    <div class="stat">16 pcs of trash</div>
+                    <div class="stat">2 Loads</div>
+                </div>
+            </div>
+            <!--beckett-->
+            <div class="person-box">
+                <div class="stats-box">
+                    <div class="name-plates">Beckett</div>
+                </div>
+                <div class="number-box">
+                    <div class="stat">8 pcs of trash</div>
+                    <div class="stat">1 load</div>
+                </div>
+            </div>
+            <!--erick-->
+            <div class="person-box">
+                <div class="stats-box">
+                    <div class="name-plates">Erick</div>
+                </div>
+                <div class="number-box">
+                    <div class="stat">10 pcs of trash</div>
+                    <div class="stat">3 loads</div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

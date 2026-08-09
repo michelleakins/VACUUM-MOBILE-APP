@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="global.css">
+    
+</head>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+
+  socket.on("loadUpdate", (value) => {
+    document.getElementById("loadCount").innerText = value;
+  });
+
+  socket.on("trashUpdate", (value) => {
+    document.getElementById("trashCount").innerText = value;
+  });
+</script>
+
+
+
+<body class="page">
+    <div class="page-container">
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <a href="main.html" class="home-button">Home</a>
+                <a href="friends.html" class="friends-button active">Friends</a>
+            </div>
+        </div>
+        <header class="title">
+            <h1>Leaderboard</h1>
+        </header>
+        <a href="friends.html" class="back-link">← Back</a>
+        <div class="big-box">
+            <!-- 1st place -->
+            <div class="person-rank">
+                <div class="rank-left">
+                    <span class="rank-number">1</span>
+                    <span class="rank-name">Noopy (You)</span>
+                </div>
+                <div class="rank-right">
+                    <span class="rank-weight stat"><span id="trashCount">0</span>pot</span>
+                    <span class="trophy gold">🏆</span>
+                </div>
+            </div>
+
+            <!-- 2nd place -->
+            <div class="person-rank">
+                <div class="rank-left">
+                    <span class="rank-number">2</span>
+                    <span class="rank-name">Erick</span>
+                </div>
+                <div class="rank-right">
+                    <span class="rank-weight stat">1,000 pot</span>
+                    <span class="trophy silver">🏆</span>
+                </div>
+            </div>
+
+            <!-- 3rd place -->
+            <div class="person-rank">
+                <div class="rank-left">
+                    <span class="rank-number">3</span>
+                    <span class="rank-name">Gabriela</span>
+                </div>
+                <div class="rank-right">
+                    <span class="rank-weight stat">26 pot</span>
+                    <span class="trophy bronze">🏆</span>
+                </div>
+            </div>
+
+            <!-- 4th place example -->
+            <div class="person-rank">
+                <div class="rank-left">
+                    <span class="rank-number">4</span>
+                    <span class="rank-name">Beckett</span>
+                </div>
+                <div class="rank-right">
+                    <span class="rank-weight stat">10 pot</span>
+                </div>
+            </div>
+        </div>
+
+        <main>
+        </main>
+    </div>
+</body>
+</html>
